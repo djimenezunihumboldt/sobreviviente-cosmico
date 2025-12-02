@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobreviviente Cósmico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-screen">
+        <h1>Sobreviviente Cósmico</h1>
+        <input type="text" id="player-name" placeholder="Ingresa tu nombre" maxlength="12">
+        <button id="start-btn">JUGAR AHORA</button>
+    </div>
+    <div id="game-container"></div>
+    <div id="error-container" style="position: absolute; top: 0; left: 0; color: red; background: rgba(0,0,0,0.8); padding: 20px; display: none; z-index: 100;"></div>
+    <script>
+        window.onerror = function(message, source, lineno, colno, error) {
+            const errorContainer = document.getElementById('error-container');
+            errorContainer.style.display = 'block';
+            errorContainer.innerHTML += `<p>Error: ${message} at ${source}:${lineno}</p>`;
+        };
+    </script>
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
